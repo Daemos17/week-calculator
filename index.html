@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор нарядов</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 450px;
+      margin: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* 🔹 Адаптивность */
+    @media (max-width: 500px) {
+      .container {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      input {
+        font-size: 1rem;
+        padding: 8px;
+      }
+      button {
+        font-size: 1rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Калькулятор нарядов</h1>
+    <label>Понедельник: <input type="number" id="mon" min="0" step="any" inputmode="decimal"></label>
+    <label>Вторник: <input type="number" id="tue" min="0" step="any" inputmode="decimal"></label>
+    <label>Среда: <input type="number" id="wed" min="0" step="any" inputmode="decimal"></label>
+    <label>Четверг: <input type="number" id="thu" min="0" step="any" inputmode="decimal"></label>
+    <label>Пятница: <input type="number" id="fri" min="0" step="any" inputmode="decimal"></label>
+    <label>Суббота: <input type="number" id="sat" min="0" step="any" inputmode="decimal"></label>
+
+    <button onclick="calculate()">Рассчитать</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let ids = ["mon","tue","wed","thu","fri","sat"];
+      let total = 0;
+
+      ids.forEach(id => {
+        let value = parseFloat(document.getElementById(id).value);
+        if (!isNaN(value)) {
+          let result = value * 9.96;
+          result = result - result * 0.13; // вычитаем 13%
+          total += result;
+        }
+      });
+
+      document.getElementById("result").textContent = 
+        "Итоговая сумма: " + total.toFixed(2);
+    }
+  </script>
+</body>
+</html>
